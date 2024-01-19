@@ -71,7 +71,7 @@ This integration ensures
 * Identification of correct source code from github
 * Creating third party components in SW360
 * Triggering source code scan in FOSSology
-* Moving cleared third party components from remote repo to SIPARTY release repo.
+* Copy cleared third party components from remote repo to SIPARTY release repo.
 
 ### Which functionality of SEPP did Continuous Clearing adapt newly ?
  
