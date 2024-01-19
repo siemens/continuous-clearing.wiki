@@ -78,6 +78,9 @@ This integration ensures
 * Move internal packages from energy-dev-* to energy-release-* repos
 * Copy development dependency packages to siparty-devdep-* repos
  
+### What happens to SEPP now ?
+
+Currently LTA support is not provided for SBOM, hence until that is implemented SEPP will coexist with continuous clearing tool .Once the implementation is done SEPP will eventually phase out.
 
 # Continuous Clearing Tool workflow diagram
 
