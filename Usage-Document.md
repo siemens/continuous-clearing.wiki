@@ -76,7 +76,7 @@ This integration ensures
 ### Which functionality of SEPP did Continuous Clearing adapt newly ?
  
 * Move internal packages from energy-dev-* to energy-release-* repos
-* Move development dependency packages to siparty-devdep-* repos
+* Copy development dependency packages to siparty-devdep-* repos
  
 
 # Continuous Clearing Tool workflow diagram
