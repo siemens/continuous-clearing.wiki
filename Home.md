@@ -1,5 +1,3 @@
-Welcome to the continuous-clearing wiki!
-
 # Continuous Clearing Tool
 
 ## Contents
