@@ -54,7 +54,7 @@ Continuous Clearing Tool reduces the effort in creating components in SW360 and 
 
 # SEPP Integration with Continuous Clearing Tool
 
-The Continuous Clearing Tool incorporates SEPP tool functionalities, seamlessly integrated into the [Artifactory uploader](../usagedocimg/artifactoryuploader.PNG).
+The Continuous Clearing Tool incorporates SEPP tool functionalities, seamlessly integrated into the [Artifactory uploader](https://github.com/siemens/continuous-clearing/blob/main/doc/usagedocimg/sw360.PNG).
 This integration ensures
 - Software License Clearing is done.
 - No pre-release versions of re-use components are used.
@@ -88,13 +88,13 @@ Currently LTA support is not provided for SBOM, hence until that is implemented 
 
 - Package Identifier
 
-   - [NPM/NUGET/MAVEN/PYTHON/CONAN](../usagedocimg/packageIdentifiernpmnuget.PNG)
+   - [NPM/NUGET/MAVEN/PYTHON/CONAN](https://github.com/siemens/continuous-clearing/blob/main/doc/usagedocimg/packageIdentifiernpmnuget.PNG)
    - [Debian](../usagedocimg/packageIdentifierdebian.PNG)
 - SW360 Package Creator
-  - [NPM/NUGET/MAVEN/PYTHON/CONAN](../usagedocimg/packageCreatirnpmnuget.PNG)
+  - [NPM/NUGET/MAVEN/PYTHON/CONAN](https://github.com/siemens/continuous-clearing/blob/main/doc/usagedocimg/packageCreatirnpmnuget.PNG)
   - [Debian](../usagedocimg/packagecreatordebian.PNG)
 - Artifactory Uploader
-  - [NPM/NUGET/MAVEN/PYTHON/CONAN](../usagedocimg/artifactoryuploader.PNG)
+  - [NPM/NUGET/MAVEN/PYTHON/CONAN](https://github.com/siemens/continuous-clearing/blob/main/doc/usagedocimg/artifactoryuploader.PNG)
  
 # Prerequisite
 
@@ -131,7 +131,7 @@ Currently LTA support is not provided for SBOM, hence until that is implemented 
   
    After the configuration your pipeline will look like this : 
    
-   ![folderpic](../usagedocimg/piplinepic.PNG)
+   ![folderpic](https://github.com/siemens/continuous-clearing/blob/main/doc/usagedocimg/piplinepic.PNG)
 
 # Installation   
   ### Use container image 
@@ -144,7 +144,7 @@ Currently LTA support is not provided for SBOM, hence until that is implemented 
 
 
 # Demo project after consuming the package 
- You can find sample yml files under the [DemoProject](../../DemoProject).
+ You can find sample yml files under the [DemoProject](https://github.com/siemens/continuous-clearing/tree/main/DemoProject).
 
 # Continuous Clearing Tool Execution
 
@@ -533,7 +533,7 @@ For reporting any bug or enhancement and for your feedbacks click [here](https:/
  ## Image References
 - Fetching Project Id from SW360
 
-![sw360pic](../usagedocimg/sw360.PNG)
+![sw360pic](https://github.com/siemens/continuous-clearing/blob/main/doc/usagedocimg/sw360.PNG)
 
 
 ## API References 
