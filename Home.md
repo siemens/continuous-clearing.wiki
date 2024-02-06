@@ -54,7 +54,7 @@ Continuous Clearing Tool reduces the effort in creating components in SW360 and 
 
 # SEPP Integration with Continuous Clearing Tool
 
-The Continuous Clearing Tool incorporates SEPP tool functionalities, seamlessly integrated into the [Artifactory uploader](https://github.com/siemens/continuous-clearing/blob/main/doc/usagedocimg/sw360.PNG).
+The Continuous Clearing Tool incorporates SEPP tool functionalities, seamlessly integrated into the [Artifactory uploader](https://github.com/siemens/continuous-clearing/blob/main/doc/usagedocimg/artifactoryuploader.PNG).
 This integration ensures
 - Software License Clearing is done.
 - No pre-release versions of re-use components are used.
