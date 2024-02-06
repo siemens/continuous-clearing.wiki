@@ -514,7 +514,7 @@ Incase your project has both NPM/Nuget components it can be handled by merely ru
 
 
 # Manual Update
-Upload attachment manually for [Debian](Manual-attachment-Debian-Overview.md) type.
+Upload attachment manually for [Debian](https://github.com/siemens/continuous-clearing/blob/main/doc/UsageDoc/Manual-attachment-Debian-Overview.md) type.
 
 
 # Bug or Enhancements
