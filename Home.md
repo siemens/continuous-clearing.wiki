@@ -26,6 +26,8 @@
 
  * [Continuous Clearing Tool Execution Test Mode](#continuous-clearing-tool-execution-test-mode)
 
+* [Artifactory Uploader Release Execution](#artifactory-uploader-release-execution)
+
 * [How to handle multiple project types in same project](#how-to-handle-multiple-project-types-in-same-project)
 
 * [Troubleshoot](#troubleshoot)
@@ -46,13 +48,13 @@
 <!--te-->
 # Introduction
 
-The Continuous Clearing Tool helps the Project Manager/Developer to automate the sw360 clearing process of 3rd party components. This tool scans and identifies the third-party components used in a NPM, NUGET, MAVEN,PYTHON,CONAN and Debian  projects and makes an entry in SW360, if it is not present. Continuous Clearing Tool links the components to the respective project and creates job for code scan in FOSSology.The output is an SBOM file which has a nested description of software artifact components and metadata.
+The Continuous Clearing Tool helps the Project Manager/Developer to automate the sw360 clearing process of 3rd party components. This tool scans and identifies the third-party components used in a NPM, NUGET, MAVEN, PYTHON, CONAN and Debian  projects and makes an entry in SW360, if it is not present. Continuous Clearing Tool links the components to the respective project and creates job for code scan in FOSSology.The output is an SBOM file which has a nested description of software artifact components and metadata.
 
 Continuous Clearing Tool reduces the effort in creating components in SW360 and identifying the matching source codes from the public repository. Tool eliminates the manual error while creating component and identifying correct version of source code from public repository. Continuous Clearing Tool harmonize the creation of 3P components in SW360 by filling necessary information.
 
 # SEPP Integration with Continuous Clearing Tool
 
-The Continuous Clearing Tool incorporates SEPP tool functionalities, seamlessly integrated into the [Artifactory uploader](https://github.com/siemens/continuous-clearing/blob/main/doc/usagedocimg/artifactoryuploader.PNG).
+The Continuous Clearing Tool incorporates SEPP tool functionalities, seamlessly integrated into the [Artifactory uploader](../usagedocimg/artifactoryuploader.PNG).
 This integration ensures
 - Software License Clearing is done.
 - No pre-release versions of re-use components are used.
@@ -76,7 +78,7 @@ This integration ensures
 ### Which functionality of SEPP did Continuous Clearing adapt newly ?
  
 * Move internal packages from energy-dev-* to energy-release-* repos
-* Copy development dependency packages from remote cache to siparty-devdep-* repos
+* Copy development dependency packages to siparty-devdep-* repos
  
 ### What happens to SEPP now ?
 
@@ -85,13 +87,14 @@ Currently LTA support is not provided for SBOM, hence until that is implemented 
 # Continuous Clearing Tool workflow diagram
 
 - Package Identifier
-   - [NPM/NUGET/MAVEN/PYTHON](https://github.com/siemens/continuous-clearing/blob/main/doc/usagedocimg/packageIdentifiernpmnuget.PNG)
-   - [Debian](https://github.com/siemens/continuous-clearing/blob/main/doc/usagedocimg/packageIdentifierdebian.PNG)
+
+   - [NPM/NUGET/MAVEN/PYTHON/CONAN](../usagedocimg/packageIdentifiernpmnuget.PNG)
+   - [Debian](../usagedocimg/packageIdentifierdebian.PNG)
 - SW360 Package Creator
-  - [NPM/NUGET/MAVEN/PYTHON](https://github.com/siemens/continuous-clearing/blob/main/doc/usagedocimg/packageCreatirnpmnuget.PNG)
-  - [Debian](https://github.com/siemens/continuous-clearing/blob/main/doc/usagedocimg/packagecreatordebian.PNG)
+  - [NPM/NUGET/MAVEN/PYTHON/CONAN](../usagedocimg/packageCreatirnpmnuget.PNG)
+  - [Debian](../usagedocimg/packagecreatordebian.PNG)
 - Artifactory Uploader
-  - [NPM/NUGET/MAVEN/PYTHON](https://github.com/siemens/continuous-clearing/blob/main/doc/usagedocimg/artifactoryuploader.PNG)
+  - [NPM/NUGET/MAVEN/PYTHON/CONAN](../usagedocimg/artifactoryuploader.PNG)
  
 # Prerequisite
 
@@ -110,7 +113,7 @@ Currently LTA support is not provided for SBOM, hence until that is implemented 
 
    >**_2.Artifactory Token :_**
 
-   >>a)For enabling the upload of cleared packages into jfrog artifactory, user's need to have their own jfrog artifactory credentials.This includes a username and an Apikey.
+   >>a)For enabling the upload of cleared, internal and development packages into jfrog artifactory, user's need to have their own jfrog artifactory credentials.This includes a username and an Apikey.
 
    **Pipeline Configuration :**
 
@@ -128,7 +131,7 @@ Currently LTA support is not provided for SBOM, hence until that is implemented 
   
    After the configuration your pipeline will look like this : 
    
-  ![Pipeline Configuration](https://github.com/siemens/continuous-clearing/blob/main/doc/usagedocimg/piplinepic.PNG)
+   ![folderpic](../usagedocimg/piplinepic.PNG)
 
 # Installation   
   ### Use container image 
@@ -141,7 +144,7 @@ Currently LTA support is not provided for SBOM, hence until that is implemented 
 
 
 # Demo project after consuming the package 
- You can find sample yml files under the [DemoProject](https://github.com/siemens/continuous-clearing/tree/main/DemoProject).
+ You can find sample yml files under the [DemoProject](../../DemoProject).
 
 # Continuous Clearing Tool Execution
 
@@ -160,7 +163,9 @@ Currently LTA support is not provided for SBOM, hence until that is implemented 
       `Note : Since the PackageIdentifier generates an SBOM file both Dev dependency and internal components will be existing in the BOM file.Make sure to set `RemoveDevDependency` Flag as true while running this exe`
 	  
    >**3. Artifactory Uploader**
-      - Processes the CycloneDXBOM file(i.e., the output of the SW360PackageCreator) and uploads the already cleared components(clearing state-Report approved) to the siparty release repo in Jfrog Artifactory.The components in the states other than "Report approved" will be handled by the clearing experts via the Continuous Clearing Dashboard.
+      - This processes the CycloneDXBOM file generated by the SW360PackageCreator. It  targets components with an already cleared status (i.e., "Report approved") and facilitates the copy of these components from the remote repository to the "siparty release" repository in JFrog Artifactory. Additionally, it handles the copy of development components from the remote repository to the "siparty devdep" repository. Furthermore, internal packages are moved from the "energy-dev-" repository to the "energy-release-"  repository. Components in states not meeting the above conditions are designated for handling by clearing experts through the Continuous Clearing Dashboard.
+      
+      `Note: The default setting for the Release flag is False. This flag is present to execute a dry run of the component copy/move operation. This dry run is instrumental in verifying the accuracy of the components' paths and permissions before the actual operation takes place.`
 
 ### **Prerequisite for Continuous Clearing Tool execution** 
 
@@ -169,7 +174,7 @@ Currently LTA support is not provided for SBOM, hence until that is implemented 
       - **Project Type :** **NPM** 
 
           * Input file repository should contain **package-lock.json** file. If not present do an `npm install`.
-          ![folderpic](https://github.com/siemens/continuous-clearing/blob/main/doc/usagedocimg/npminstall.PNG)
+          ![folderpic](../usagedocimg/npminstall.PNG)
       
       - **Project Type :** **Nuget**
       
@@ -190,24 +195,29 @@ Currently LTA support is not provided for SBOM, hence until that is implemented 
  
                  mvn clean install -DskipTests=true 
 
-       - **Project Type :** **Python** 
+      - **Project Type :** **Python** 
 
-          * Input file repository should contain **poetry.lock** file. 
-		 
-     - **Project Type :**  **Debian** 
+          * Input file repository should contain **poetry.lock** file.
+            
+          
+      - **Project Type :** **Conan** 
+
+          * Input file repository should contain **conan.lock** file. 
+		  
+    
+      - **Project Type :**  **Debian** 
        
    	      **Note** : below steps is required only if you have `tar` file to process , otherwise you can keep `CycloneDx.json` file in the InputDirectory.
           *  Create `InputImage` directory for keeping `tar` images and `InputDirectory` for resulted file storing .
 
           *  Run the command given below by replacing the place holder values (i.e., path to input image directory, path to input directory and file name of the Debian image to be cleared) with actual values.
             
-              **Example**:   `docker run --rm -v <path/to/InputImageDirectory>:/tmp/InputImages -v <path/to/InputDirectory>:/tmp/OutputFiles ghcr.io/siemens/continuous-clearing /opt/DebianImageClearing/./syft packages /tmp/InputImages/<fileNameofthedebianImageTobeCleared.tar> -o cyclonedx-json --file "/tmp/OutputFiles/output.json"`
+              **Example**:   `docker run --rm -v <path/to/InputImageDirectory>:/tmp/InputImages -v <path/to/InputDirectory>:/tmp/OutputFiles ghcr.io/siemens/continuous-clearing ./syft packages /tmp/InputImages/<fileNameofthedebianImageTobeCleared.tar> -o cyclonedx-json --file "/tmp/OutputFiles/output.json"`
            
            
              After successful execution, `output.json` (_CycloneDX.json_) file will be created in specified directory
            
-             ![Img](https://github.com/siemens/continuous-clearing/blob/main/doc/usagedocimg/output.PNG)
-
+             ![image.png](../usagedocimg/output.PNG)
            
              Resulted `output.json` file will be having the list of installed packages  and the same file will be used as  an input to `Continuous clearing tool - Bom creator` as an argument(`--packagefilepath`). The remaining process is same as other project types.
 
@@ -236,10 +246,6 @@ Currently LTA support is not provided for SBOM, hence until that is implemented 
   "SW360URL": "<Insert SW360URL>",
   "Fossologyurl": "<Insert Fossologyurl>",
   "JFrogApi": "<Insert JFrogApi>",
-  "JfrogNugetDestRepoName": "JfrogNugetDestRepo Name",
-  "JfrogNpmDestRepoName": "JfrogNpmDestRepo Name",
-  "JfrogMavenDestRepoName": "JfrogMavenDestRepo Name",
-  "JfrogPythonDestRepoName": "JfrogPythonDestRepo Name",
   "PackageFilePath": "/mnt/Input",
   "BomFolderPath": "/mnt/Output",
   "BomFilePath":"/mnt/Output/<SW360 Project Name>_Bom.cdx.json",
@@ -251,6 +257,7 @@ Currently LTA support is not provided for SBOM, hence until that is implemented 
   "ArtifactoryUploadUser": "<Insert ArtifactoryUploadUser>",//This should be Jfrog user name
   "RemoveDevDependency": true,
   "EnableFossTrigger": true,
+  "Release": false,
   "InternalRepoList": [
     "<Npm Internal Repo Names>", //This should be the internal repo names in JFrog for NPM
     "<Nuget Internal Repo Names>",//This should be the internal repo names in JFrog for Nuget
@@ -263,7 +270,11 @@ Currently LTA support is not provided for SBOM, hence until that is implemented 
     "JfrogNpmRepoList": [
       "<Npm Remote Cache Repo Name>",//This is a mirror repo for npm registry in JFrog
       "<Npm Release Repo Name>", //This should be the release repo in JFrog
+      "<Npm DevDep Repo Name>" //This should be the development dependency repo in JFrog
     ],
+    "JfrogThirdPartyDestRepoName": "<Insert third party NpmDestRepoName>",
+    "JfrogInternalDestRepoName": "<Insert Internal NpmDestRepoName>",
+    "JfrogDevDestRepoName": "<Insert Dev NpmDestRepoName>",
     "ExcludedComponents": []
   },
   "Nuget": {
@@ -272,7 +283,11 @@ Currently LTA support is not provided for SBOM, hence until that is implemented 
     "JfrogNugetRepoList": [
       "<Nuget Remote Cache Repo Name>",//This is a mirror repo for nuget.org in JFrog
       "<Nuget Release Repo Name>",//This should be the release repo in JFrog
+      "<Nuget DevDep Repo Name>" //This should be the development dependency repo in JFrog
     ],
+    "JfrogThirdPartyDestRepoName": "<Insert third party NugetDestRepoName>",
+    "JfrogInternalDestRepoName": "<Insert Internal NugetDestRepoName>",
+    "JfrogDevDestRepoName": "<Insert Dev NugetDestRepoName>",
     "ExcludedComponents": []
   },
   "Maven": {
@@ -281,7 +296,11 @@ Currently LTA support is not provided for SBOM, hence until that is implemented 
     "JfrogMavenRepoList": [
       "<Maven Remote Cache Repo Name>",//This is a mirror repo for repo.maven in JFrog
       "<Maven Release Repo Name>",//This should be the release repo.maven in JFrog
+      "<Maven DevDep Repo Name>" //This should be the development dependency repo in JFrog
     ],
+    "JfrogThirdPartyDestRepoName": "<Insert third party MavenDestRepoName>",
+    "JfrogInternalDestRepoName": "<Insert Internal MavenDestRepoName>",
+    "JfrogDevDestRepoName": "<Insert Dev MavenDestRepoName>",
     "ExcludedComponents": []
   },
   "Debian": {
@@ -293,11 +312,29 @@ Currently LTA support is not provided for SBOM, hence until that is implemented 
     "Include": [ "poetry.lock", "*.cdx.json" ],
     "Exclude": [],
     "JfrogPythonRepoList": [
-      <Python Remote Cache Repo Name>, //This is a mirror repo for pypi in JFrog
-      "<Python Release Repo Name>" //This should be the release pypi in JFrog
+      "<Python Remote Cache Repo Name>",
+      "<Python Release Repo Name>",//This should be the release repo in JFrog
+      "<Python DevDep Repo Name>" //This should be the development dependency repo in JFrog
     ],
+    "JfrogThirdPartyDestRepoName": "<Insert third party PythonDestRepoName>",
+    "JfrogInternalDestRepoName": "<Insert Internal PythonDestRepoName>",
+    "JfrogDevDestRepoName": "<Insert Dev PythonDestRepoName>",
+    "ExcludedComponents": []
+  },
+  "Conan": {
+    "Include": [ "conan.lock"],
+    "Exclude": [],
+	"JfrogConanRepoList": [
+      "<Conan Remote Cache Repo Name>",
+      "<Conan Release Repo Name>",
+      "<Conan DevDep Repo Name>" //This should be the development dependency repo in JFrog
+    ],
+    "JfrogThirdPartyDestRepoName": "<Insert third party ConanDestRepoName>",
+    "JfrogInternalDestRepoName": "<Insert Internal ConanDestRepoName>",
+    "JfrogDevDestRepoName": "<Insert Dev ConanDestRepoName>",
     "ExcludedComponents": []
   }
+  
 }
 ```
 
@@ -321,12 +358,23 @@ Description for the settings in `appSettings.json` file
 |  14|  --logfolderpath | Path to create log        |  No| If user wants to give configurable log path this parameter is used |
 | 15   | --fossologyurl | Fossology URL                                                                                                                                        | Yes |      https://<my_fossology_server>                                                                                                                     | Yes                      |                                                                                                                          | Optional (By default it will take from the  Package Creator exe location     |                                                    |
 | 16    | --artifactoryuploaduser              | Jfrog User Email                              | Yes                                                       |
-| 17  | --jfrognpmdestreponame         | The destination folder name for the NPM package to be copied to                  | Yes                                                    |
-| 18    | --jfrognugetdestreponame         | The destination folder name for the Nuget package to be copied to                  | Yes                                                    |
-| 19    | --jfrogmavendestreponame         | The destination folder name for the Maven package to be copied to                  | Yes                                                    |                                            |
-| 20    | --jfrogpythondestreponame         | The destination folder name for the Python package to be copied to                  | Yes                                                    |                                            |
-| 21   | --timeout          | SW360 response timeout value                  | No                                                       |                                                |
-
+|17  |  --release |  Artifactory Uploader release mode                                                                                                                             |Optional (By default it will be set to False)     |  |
+| 18  | --npm:jfrogthirdpartydestreponame         | The destination folder name for the cleared NPM package to be copied to                  | Yes                                                       |
+| 19  | --npm:jfroginternaldestreponame         | The destination folder name for the internal NPM package to be moved to                  | Yes                                                    |
+| 20  | --npm:jfrogdevdestreponame         | The destination folder name for the development NPM package to be copied to                  | Yes                                                    |
+| 21  | --nuget:jfrogthirdpartydestreponame         | The destination folder name for the cleared Nuget package to be copied to                  | Yes                                                    |
+| 22  | --nuget:jfroginternaldestreponame         | The destination folder name for the internal Nuget package to be moved to                  | Yes                                                    |
+| 23  | --nuget:jfrogdevdestreponame         | The destination folder name for the development Nuget package to be copied to                  | Yes                                                    |
+| 24  | --maven:jfrogthirdpartydestreponame         | The destination folder name for the cleared Maven package to be copied to                  | Yes                                                    |
+| 25  | --maven:jfroginternaldestreponame         | The destination folder name for the internal Maven package to be moved to                  | Yes                                                    |
+| 26  | --maven:jfrogdevdestreponame         | The destination folder name for the development Maven package to be copied to                  | Yes                                                    |
+| 27  | --python:jfrogthirdpartydestreponame         | The destination folder name for the cleared Python package to be copied to                  | Yes                                                    |
+| 28  | --python:jfroginternaldestreponame         | The destination folder name for the internal Python package to be moved to                  | Yes                                                    |
+| 29  | --python:jfrogdevdestreponame         | The destination folder name for the development Python package to be copied to                  | Yes                                                    |
+| 30  | --conan:jfrogthirdpartydestreponame         | The destination folder name for the cleared Conan package to be copied to                  | Yes                                                    |
+| 31  | --conan:jfroginternaldestreponame         | The destination folder name for the internal Conan package to be moved to                  | Yes                                                    |
+| 32  | --conan:jfrogdevdestreponame         | The destination folder name for the development Conan package to be copied to                  | Yes                                                    |
+| 33   | --timeout          | SW360 response timeout value                  | No                                                       |                                                |
 
  #### **Method 2**
 
@@ -422,12 +470,25 @@ Continuous Clearing Tool can be executed as container or as binaries,
   - In order to execute the tool in test mode we need to pass an extra parameter to the existing 
 argument list.
     
-    **Example** : `docker run --rm -it -v /D/Projects/Output:/mnt/Output -v /D/Projects/DockerLog:/var/log -v /D/Projects/CAConfig:/etc/CATool ghcr.io/siemens/continuous-clearing dotnet ArtifactoryUploader.dll --settingsfilepath /etc/CATool/appSettings.json --mode test`
+    **Example** : `docker run --rm -it -v /D/Projects/Output:/mnt/Output -v /D/Projects/DockerLog:/var/log -v /D/Projects/CAConfig:/etc/CATool ghcr.io/siemens/continuous-clearing dotnet SW360PackageCreator.dll --settingsfilepath /etc/CATool/appSettings.json --mode test`
 
     or
 
-    **Example** : `ArtifactoryUploader.exe --settingsfilepath /<PathToConfig>/appSettings.json --mode test`
+    **Example** : `SW360PackageCreator.exe --settingsfilepath /<PathToConfig>/appSettings.json --mode test`
 
+# Artifactory Uploader Release Execution
+
+  By default, the release mode is set to `False`. This configuration is designed for the routine execution of the Artifactory uploader on a daily basis during the project's development phase. The primary objective is to continuously verify the accuracy of component paths and permissions before actual operations.
+  When the release mode is set to `True`, it indicates a shift towards deployment in a production environment. In this mode, the Artifactory uploader is prepared for live operations, signaling the transition from the verification stage to the actual copy/move of components.
+  
+  - In order to execute the tool in release mode we need to pass an extra parameter to the existing 
+argument list.
+    
+    **Example** : `docker run --rm -it -v /D/Projects/Output:/mnt/Output -v /D/Projects/DockerLog:/var/log -v /D/Projects/CAConfig:/etc/CATool ghcr.io/siemens/continuous-clearing dotnet ArtifactoryUploader.dll --settingsfilepath /etc/CATool/appSettings.json --release true`
+
+    or
+
+    **Example** : `ArtifactoryUploader.exe --settingsfilepath /<PathToConfig>/appSettings.json --release true`
 
 # How to handle multiple project types in same project
 
@@ -453,7 +514,7 @@ Incase your project has both NPM/Nuget components it can be handled by merely ru
 
 
 # Manual Update
-Upload attachment manually for [Debian](https://github.com/siemens/continuous-clearing/blob/main/doc/UsageDoc/Manual-attachment-Debian-Overview.md) type.
+Upload attachment manually for [Debian](Manual-attachment-Debian-Overview.md) type.
 
 
 # Bug or Enhancements
@@ -472,7 +533,7 @@ For reporting any bug or enhancement and for your feedbacks click [here](https:/
  ## Image References
 - Fetching Project Id from SW360
 
-![sw360pic](https://github.com/siemens/continuous-clearing/blob/main/doc/usagedocimg/sw360.PNG)
+![sw360pic](../usagedocimg/sw360.PNG)
 
 
 ## API References 
@@ -481,4 +542,3 @@ For reporting any bug or enhancement and for your feedbacks click [here](https:/
 - FOSSology API Guide: [https://www.fossology.org/get-started/basic-rest-api-calls/](https://www.fossology.org/get-started/basic-rest-api-calls/)
 
 Copyright © Siemens AG ▪ 2023
-
