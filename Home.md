@@ -340,6 +340,8 @@ Currently LTA support is not provided for SBOM, hence until that is implemented 
 
 Description for the settings in `appSettings.json` file
 
+## **Settings required for Package Identifier**
+
 |S.No| Argument name   |Description  | Is it Mandatory    | Example |
 |--|--|--|--|--|
 | 1 |--packagefilepath   | Path to the package-lock.json file or to the directory where the project is present in case we have multiple package-lock.json files.                                      |Yes ,For Docker run /mnt/Input | D:\Clearing Automation |
@@ -353,28 +355,57 @@ Description for the settings in `appSettings.json` file
 |  9| --sw360authtokentype   |  SW360 Auth Token  |Yes  | Token/Bearer |
 |10  |  --settingsfilepath |  appSettings.json file path                                                                                                                             |Optional (By default it will take from the  bom creator exe location     |  |
 |  11|  --artifactoryuploadapikey  | JFrog Auth Token          |  Yes| Generated from Jfrog Artifactory.Make sure you pass this credential in a secured way. |
-|  12|  --bomfilepath  | CycloneDX BOM Filepath (output generated from the previous Package Identifier run) i.e The file path of the *_Bom.cdx.json file         |  Yes| For SW360PackageCreator & ArtifactoryUploader run needs to provide this path. |
+| 12    | --artifactoryuploaduser              | Jfrog User Email                              | Yes                                                       
 |  13|  --identifierbomfilepath  | CycloneDX BOM Filepath (output generated from the previous Package Identifier run,applicable only if there are multiple project types) i.e The file path of the *_Bom.cdx.json file         |  No| If there are multiple project type this argument can be used. |
 |  14|  --logfolderpath | Path to create log        |  No| If user wants to give configurable log path this parameter is used |
-| 15   | --fossologyurl | Fossology URL                                                                                                                                        | Yes |      https://<my_fossology_server>                                                                                                                     | Yes                      |                                                                                                                          | Optional (By default it will take from the  Package Creator exe location     |                                                    |
-| 16    | --artifactoryuploaduser              | Jfrog User Email                              | Yes                                                       |
-|17  |  --release |  Artifactory Uploader release mode                                                                                                                             |Optional (By default it will be set to False)     |  |
-| 18  | --npm:jfrogthirdpartydestreponame         | The destination folder name for the cleared NPM package to be copied to                  | Yes                                                       |
-| 19  | --npm:jfroginternaldestreponame         | The destination folder name for the internal NPM package to be moved to                  | Yes                                                    |
-| 20  | --npm:jfrogdevdestreponame         | The destination folder name for the development NPM package to be copied to                  | Yes                                                    |
-| 21  | --nuget:jfrogthirdpartydestreponame         | The destination folder name for the cleared Nuget package to be copied to                  | Yes                                                    |
-| 22  | --nuget:jfroginternaldestreponame         | The destination folder name for the internal Nuget package to be moved to                  | Yes                                                    |
-| 23  | --nuget:jfrogdevdestreponame         | The destination folder name for the development Nuget package to be copied to                  | Yes                                                    |
-| 24  | --maven:jfrogthirdpartydestreponame         | The destination folder name for the cleared Maven package to be copied to                  | Yes                                                    |
-| 25  | --maven:jfroginternaldestreponame         | The destination folder name for the internal Maven package to be moved to                  | Yes                                                    |
-| 26  | --maven:jfrogdevdestreponame         | The destination folder name for the development Maven package to be copied to                  | Yes                                                    |
-| 27  | --python:jfrogthirdpartydestreponame         | The destination folder name for the cleared Python package to be copied to                  | Yes                                                    |
-| 28  | --python:jfroginternaldestreponame         | The destination folder name for the internal Python package to be moved to                  | Yes                                                    |
-| 29  | --python:jfrogdevdestreponame         | The destination folder name for the development Python package to be copied to                  | Yes                                                    |
-| 30  | --conan:jfrogthirdpartydestreponame         | The destination folder name for the cleared Conan package to be copied to                  | Yes                                                    |
-| 31  | --conan:jfroginternaldestreponame         | The destination folder name for the internal Conan package to be moved to                  | Yes                                                    |
-| 32  | --conan:jfrogdevdestreponame         | The destination folder name for the development Conan package to be copied to                  | Yes                                                    |
 | 33   | --timeout          | SW360 response timeout value                  | No                                                       |                                                |
+
+
+## **Settings for Package Creator**
+
+|S.No| Argument name   |Description  | Is it Mandatory    | Example |
+|--|--|--|--|--|
+|  1  |  --bomfilepath  | CycloneDX BOM Filepath (output generated from the previous Package Identifier run) i.e The file path of the *_Bom.cdx.json file         |  Yes| For SW360PackageCreator & ArtifactoryUploader run needs to provide this path. | 
+|  2  |--bomfolderpath | Path to keep the generated boms  |  Yes , For Docker run /mnt/Output    | D:\Clearing Automation\BOM  |
+|  3  | --sw360token  |  SW360 Auth Token |  Yes| Refer the SW360 Doc [here](https://www.eclipse.org/sw360/docs/development/restapi/access).Make sure you pass this credential in a secured way. |
+|  4  | --sw360authtokentype   |  SW360 Auth Token  |Yes  | Token/Bearer |
+|  5  | --sw360projectid |  Project ID from SW360 project URL of the project  |  Yes| Obtained from SW360 |
+|  6  | --fossologyurl | Fossology URL    | Yes |      https://<my_fossology_server> |                                                                                                                                         
+|  7  | --removedevdependency  |  Make this field to `true` , if Dev dependencies needs to be excluded from clearing |  Optional ( By default set to true) | true/false |
+|  8  |  --sw360url  |  SW360 URL              |Yes |  https://<my_sw360_server>|
+|  9  | --enableFossTrigger| SW360 response timeout value   To enable the copying of source code from SW360 to Fossology server                                                                                                                          |By default it will be set to `true`    |  |
+| 10  |  --logfolderpath | Path to create log        |  No| If user wants to give configurable log path this parameter is used |
+| 11   | --timeout          | SW360 response timeout value                  | No                                                       |             |                                   
+
+## **Settings for Artifactory Uploader**
+
+|S.No| Argument name   |Description  | Is it Mandatory    | Example |
+|--|--|--|--|--|
+|  1  |  --bomfilepath  | CycloneDX BOM Filepath (output generated from the previous Package Identifier run) i.e The file path of the *_Bom.cdx.json file         |  Yes| For SW360PackageCreator & ArtifactoryUploader run needs to provide this path. |
+|  2  |--bomfolderpath | Path to keep the generated boms  |  Yes , For Docker run /mnt/Output    | D:\Clearing Automation\BOM  |
+|  3  | --artifactoryuploaduser              | Jfrog User Email                              | Yes                             |                                   
+|  4  |  --artifactoryuploadapikey  | JFrog Auth Token          |  Yes| Generated from Jfrog Artifactory.Make sure you pass this credential in a secured way.  |
+|  5  |  --Jfrogapi | JFrog Url          |  Yes|  https://<my_jfrog_server> |
+|  6  |  --bomfilepath  | CycloneDX BOM Filepath (output generated from the previous Package Identifier run) i.e The file path of the *_Bom.cdx.json file         |  Yes| For SW360PackageIdentifier & ArtifactoryUploader run needs to provide this path. |
+|  7  |  --release |  Artifactory Uploader release mode |  Optional (By default it will be set to False)     |   |                                                                                                                   
+|  8  | --npm:jfrogthirdpartydestreponame         | The destination folder name for the cleared NPM package to be copied to                  | Yes                                                       |
+|  9  | --npm:jfroginternaldestreponame         | The destination folder name for the internal NPM package to be moved to                  | Yes                                                    |
+| 10  | --npm:jfrogdevdestreponame         | The destination folder name for the development NPM package to be copied to                  | Yes                                                    |
+| 11  | --nuget:jfrogthirdpartydestreponame         | The destination folder name for the cleared Nuget package to be copied to                  | Yes                                                    |
+| 12  | --nuget:jfroginternaldestreponame         | The destination folder name for the internal Nuget package to be moved to                  | Yes                                                    |
+| 13  | --nuget:jfrogdevdestreponame         | The destination folder name for the development Nuget package to be copied to                  | Yes                                                    |
+| 14  | --maven:jfrogthirdpartydestreponame         | The destination folder name for the cleared Maven package to be copied to                  | Yes                                                    |
+| 15  | --maven:jfroginternaldestreponame         | The destination folder name for the internal Maven package to be moved to                  | Yes                                                    |
+| 16  | --maven:jfrogdevdestreponame         | The destination folder name for the development Maven package to be copied to                  | Yes                                                    |
+| 17  | --python:jfrogthirdpartydestreponame         | The destination folder name for the cleared Python package to be copied to                  | Yes                                                    |
+| 18  | --python:jfroginternaldestreponame         | The destination folder name for the internal Python package to be moved to                  | Yes                                                    |
+| 19  | --python:jfrogdevdestreponame         | The destination folder name for the development Python package to be copied to                  | Yes                                                    |
+| 20  | --conan:jfrogthirdpartydestreponame         | The destination folder name for the cleared Conan package to be copied to                  | Yes                                                    |
+| 21  | --conan:jfroginternaldestreponame         | The destination folder name for the internal Conan package to be moved to                  | Yes                                                    |
+| 22  | --conan:jfrogdevdestreponame         | The destination folder name for the development Conan package to be copied to                  | Yes                                                    |
+| 23  |  --logfolderpath | Path to create log        |  No| If user wants to give configurable log path this parameter is used |
+| 24   | --timeout          | SW360 response timeout value                  | No                                                       |                                                |
+
 
  #### **Method 2**
 
