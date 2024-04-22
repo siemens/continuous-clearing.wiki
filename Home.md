@@ -419,6 +419,8 @@ You can also pass the above mentioned arguments in the command line.
   Incase if you want to exclude a single component of the format _"@group/componentname"_ `eg : @angular/common` specify it as _"@group/componentname:version"_ i.e `@angular/common:4.2.6`
 
   If multiple versions has to be excluded of the same component specify it as _"@group/componentname:*"_ i.e `@angular/common:*`
+
+  If multiple components starting with the same group name has to be excluded specify it as _"@group/*:version_ i.e `@angular/*:12.0.0*`
   
   In order to **Exclude specific folders** from the execution, It can be specified under the **Exclude section** of that specific **package type**.
 
