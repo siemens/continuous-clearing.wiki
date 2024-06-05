@@ -174,7 +174,7 @@ Currently LTA support is not provided for SBOM, hence until that is implemented 
       - **Project Type :** **NPM** 
 
           * Input file repository should contain **package-lock.json** file. If not present do an `npm install`.
-          ![folderpic](../usagedocimg/npminstall.PNG)
+          ![folderpic](https://github.com/siemens/continuous-clearing/blob/main/doc/usagedocimg/npminstall.PNG)
       
       - **Project Type :** **Nuget**
       
