@@ -548,7 +548,7 @@ Incase your project has both NPM/Nuget components it can be handled by merely ru
 
 ![image](https://github.com/user-attachments/assets/60f6edb0-baed-477d-a47a-d65fa2b102f3)
 
-## Use cases:
+#### Use cases:
 * These templates are responsible for installing and running all the process of CCTool, along with the uploading of generated Bom's and logs files from the CCTool.
 * If you didn't provide the Appsettingsfilepath value ,template will take the values from Default_appSetting.json file for the process.
 
