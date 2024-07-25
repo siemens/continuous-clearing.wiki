@@ -30,6 +30,8 @@
 
 * [How to handle multiple project types in same project](#how-to-handle-multiple-project-types-in-same-project)
 
+* [Quick installation and running the tool with Reuse templates](#how-to-handle-multiple-project-types-in-same-project)
+
 * [Troubleshoot](#troubleshoot)
 
 * [Manual Update](#manual-update)
