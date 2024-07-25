@@ -536,7 +536,21 @@ Incase your project has both NPM/Nuget components it can be handled by merely ru
 
 4. Once this is done after the dll run you can find that the components from the first run for "**NPM**" and the components from second run for "**NUGET**" will be merged into one BOM file
 
+# Quick installation and running the tool with Reuse templates
 
+**Note :** This is only applicable for integration of CCTool in Azure pipeline's
+### Steps for Integration:
+1. Include the below mentioned template calling step in master pipeline for Nuget type installation of CCTool,
+
+![image](https://github.com/user-attachments/assets/d31d4b66-4fb5-4607-b648-dbbf9049864d)
+
+2. Include the below mentioned template calling step in master pipeline for pulling Docker image of CCTool and run the remaining process,
+
+![image](https://github.com/user-attachments/assets/60f6edb0-baed-477d-a47a-d65fa2b102f3)
+
+## Use cases:
+* These templates are responsible for installing and running all the process of CCTool, along with the uploading of generated Bom's and logs files from the CCTool.
+* If you didn't provide the Appsettingsfilepath value ,template will take the values from Default_appSetting.json file for the process.
 
 # Troubleshoot
 1. In case your pipeline takes a lot of time to run(more than 1 hour) when there are many components. It is advisable to increase the pipeline timeout and set it to a minimum of 1 hr.
