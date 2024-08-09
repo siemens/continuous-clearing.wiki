@@ -30,7 +30,7 @@
 
 * [How to handle multiple project types in same project](#how-to-handle-multiple-project-types-in-same-project)
 
-* [Quick installation and running the tool with Reuse templates](#how-to-handle-multiple-project-types-in-same-project)
+* [Quick installation and running the tool with Reuse templates](#quick-installation-and-running-the-tool-with-reuse-templates)
 
 * [Troubleshoot](#troubleshoot)
 
