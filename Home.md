@@ -394,6 +394,8 @@ You can also pass the above mentioned arguments in the command line.
   If multiple components starting with the same group name has to be excluded specify it as _"@group/*:version_ i.e `@angular/*:12.0.0`
   
   In order to **Exclude specific folders** from the execution, It can be specified under the **Exclude section** of that specific **package type**.
+  
+  The excluded components will be listed in the SBOM by marking them as internal components.
 
 
 ### **Continuous Clearing Tool Execution** 
