@@ -112,7 +112,8 @@ For certain scenarios, the tool uses predefined exit codes, which are described 
 When configuring the Continuous Clearing Tool in the pipeline, users can set up each stage to reflect results based on these exit codes. This configuration can be implemented by the configuration management team during pipeline modification to support the Continuous Clearing Tool.
 
 Once configured, your pipeline will look something like this:
-![Pipeline Configuration Example](../usagedocimg/piplinepic.PNG)
+<img width="266" alt="piplinepic" src="https://github.com/user-attachments/assets/c059d0e0-fc44-4574-8091-22f56d58e802" />
+
 
 # Installation Guide
 Setting up the Continuous Clearing Tool is straightforward with these installation methods:
@@ -160,7 +161,9 @@ Users have the flexibility to generate a basic SBOM even if connections to SW360
   * **Project Type :** **NPM**
 
     * Input file repository should contain **package-lock.json** file. If not present do an npm install.
-      ![folderpic](../usagedocimg/npminstall.PNG)
+      
+<img width="648" alt="npminstall" src="https://github.com/user-attachments/assets/f268eca5-ae32-4a86-9991-17f8d98c268e" />
+
 
   * **Project Type :** **Nuget**
 
@@ -551,8 +554,9 @@ For reporting any bug or enhancement and for your feedbacks click [here](https:/
 ## Image References
 
 * Fetching Project Id from SW360
+![sw360](https://github.com/user-attachments/assets/fb5383a6-6164-4dc1-bba2-e42ca9231e5f)
 
-![sw360pic](../usagedocimg/sw360.PNG)
+
 
 ## API References
 
