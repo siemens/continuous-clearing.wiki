@@ -48,6 +48,8 @@
     - [Binary Template Specific Parameters](#binary-template-specific-parameters)
     - [Docker Template Specific Parameters](#docker-template-specific-parameters)
 - [Troubleshoot](#troubleshoot)
+  - [Component Compliance Guidance](#component-compliance-guidance)
+  - [General](#general)
 - [Manual Update](#manual-update)
 - [Bug or Enhancements](#bug-or-enhancements)
 - [Glossary of Terms](#glossary-of-terms)
@@ -57,7 +59,7 @@
 
 
 # Introduction
-Welcome to the Continuous Clearing Tool, your automated solution for streamlining the SW360 clearing process. Designed with Project Managers and Developers in mind, this tool efficiently manages third-party components across various platforms, including NPM, NuGet, Maven, Python, Conan, Alpine, and Debian.
+Welcome to the Continuous Clearing Tool, your automated solution for streamlining the SW360 clearing process. Designed with Project Managers and Developers in mind, this tool efficiently manages third-party components across various platforms, including npm, NuGet, Maven, Python, Conan, Cargo, Alpine, and Debian.
 
 ## Key Features
 - **Automated Scanning and Identification**: The tool automatically scans and identifies third-party components in your projects.
@@ -75,17 +77,17 @@ Simply integrate the Continuous Clearing Tool into your project workflow to expe
 
 # Continuous Clearing Tool workflow diagram
 * Package Identifier
-  * [NPM/NUGET/MAVEN/PYTHON/CONAN](../usagedocimg/packageIdentifiernpmnuget.PNG)
+  * [npm/NuGet/Maven/Python/Conan/Cargo](../usagedocimg/packageIdentifiernpmnuget.PNG)
   * [Debian/Alpine](../usagedocimg/packageIdentifierdebianalpine.PNG)
   * [BasicSBOM](../usagedocimg/PackageidentifierBasicSBOMflowdiagram.png)
  
 * SW360 Package Creator
-  * [NPM/NUGET/MAVEN/PYTHON/CONAN](../usagedocimg/packageCreatirnpmnuget.PNG)
+  * [npm/NuGet/Maven/Python/Conan/Cargo](../usagedocimg/packageCreatirnpmnuget.PNG)
   * [Debian](../usagedocimg/packagecreatordebian.PNG)
   * [Alpine](../usagedocimg/ComponentcreaterforAlpine.PNG)
 
 * Artifactory Uploader
-  * [NPM/NUGET/MAVEN/PYTHON/CONAN](../usagedocimg/artifactoryuploader.PNG)
+  * [npm/NuGet/Maven/Python/Conan/Cargo](../usagedocimg/artifactoryuploader.PNG)
 
 # Prerequisite
 To ensure a smooth operation of the Continuous Clearing Tool, please follow these prerequisites:
@@ -112,8 +114,7 @@ For certain scenarios, the tool uses predefined exit codes, which are described 
 When configuring the Continuous Clearing Tool in the pipeline, users can set up each stage to reflect results based on these exit codes. This configuration can be implemented by the configuration management team during pipeline modification to support the Continuous Clearing Tool.
 
 Once configured, your pipeline will look something like this:
-<img width="266" alt="piplinepic" src="https://github.com/user-attachments/assets/c059d0e0-fc44-4574-8091-22f56d58e802" />
-
+![Pipeline Configuration Example](../usagedocimg/piplinepic.PNG)
 
 # Installation Guide
 Setting up the Continuous Clearing Tool is straightforward with these installation methods:
@@ -139,6 +140,8 @@ Explore these configurations in the [DemoProject](../../DemoProject). These samp
 ### Overview
 The Continuous Clearing Tool comprises three executable DLLs, each playing a crucial role in achieving a comprehensive license clearing process. Execute them sequentially as listed below:
 
+**Note** :The SBOM created by this tool follows the CycloneDX version [v1.6](https://cyclonedx.org/docs/1.6/json/) and Siemens SBOM standard [v3](https://sbom.siemens.io/v3/format.html). These formats ensure the SBOM is detailed, secure, and meets industry and Siemens-specific requirements.
+
 > **1. Package Identifier**
 > - This DLL processes the input file and generates a CycloneDX BOM file. The input can be a package file or a CycloneDX BOM file created using a standard tool. If multiple input files are present, simply provide the path to the directory as an argument.
 
@@ -158,14 +161,12 @@ Users have the flexibility to generate a basic SBOM even if connections to SW360
 ### **Prerequisite for Continuous Clearing Tool execution**
 * Input files according to project type
 
-  * **Project Type :** **NPM**
+  * **Project Type :** **npm**
 
     * Input file repository should contain **package-lock.json** file. If not present do an npm install.
-      
-<img width="648" alt="npminstall" src="https://github.com/user-attachments/assets/f268eca5-ae32-4a86-9991-17f8d98c268e" />
+      ![folderpic](../usagedocimg/npminstall.PNG)
 
-
-  * **Project Type :** **Nuget**
+  * **Project Type :** **NuGet**
 
     * .Net core/.Net standard type project's input file repository should contain **project.assets.json** file. If not present do a dotnet restore.
 
@@ -193,8 +194,29 @@ Users have the flexibility to generate a basic SBOM even if connections to SW360
     * Input file repository should contain **poetry.lock** file.
 
   * **Project Type :** **Conan**
+    * Input file repository should contain ***.dep.json** file.
 
-    * Input file repository should contain **conan.lock** file.
+    * **Note** :Only Conan v2 is supported.
+    
+    * If you previously used `conan.lock` files with Conan v1, you now need to generate `*.dep.json` files using the `conan graph info`.
+    
+    * To generate the required dependency graph file for Conan v2 projects, run the following command in your project directory where conanfile.py is present:    ```
+  conan graph info . -f json > conan.dep.json 
+    
+    * file name should end with dep.json as appSettings.json is configured to pick files with *.dep.json suffix
+    
+    *  user can change the file pattern if required in the app settings
+   
+  * **Project Type :** **Cargo**
+ 
+    * Run the command given below (i.e., To generate a metadata file for your project, run the following command in your project directory (where your Cargo.toml is located)) .
+
+    * For creating metadata.json file you can use the format version 1.
+ 
+     **Example**: cargo metadata --format-version 1 > cargo.metadata.json
+         After successful execution, *.metadata.json file will be created in specified directory .
+    
+         Resulted cargo.metadata.json file will be having the list of installed packages  and the same file will be used as  an input to Continuous clearing tool -    Package identifier via the input directory parameter. The remaining process is same as other project types.
 
   * **Project Type :**  **Debian & Alpine**
 
@@ -209,6 +231,34 @@ Users have the flexibility to generate a basic SBOM even if connections to SW360
       After successful execution, output.sbom.cdx.json (*CycloneDX.json*) file will be created in specified directory
 
       Resulted output.sbom.cdx.json file will be having the list of installed packages  and the same file will be used as  an input to Continuous clearing tool - Package identifier via the input directory parameter. The remaining process is same as other project types.
+## SPDX v2.3 Support
+
+The Package Identifier supports importing both supported and unsupported SPDX SBoMs and processes them correctly for inclusion in workflows.
+
+- Automatic detection of SPDX files with `.spdx.sbom.json` suffix from the input directory
+- Conversion of SPDX files to CycloneDX SBOM format while preserving all relationships
+- Addition of custom property "internal:siemens:clearing:spdx-file-name" in the converted CycloneDX SBOM
+- Support for both single and multiple SPDX file processing
+
+### File Naming Convention
+- SPDX files should use the suffix: `.spdx.sbom.json`
+- Example: `component.spdx.sbom.json`
+
+## SPDX SBOM Signature Validator
+The tool now includes automated validation of SPDX SBOM signatures and certificates to ensure integrity and authenticity.
+
+* Input file repository should contain **spdx.sbom.json** file
+
+### File Naming Convention
+For each SPDX SBOM file, the following associated files are expected:
+example.spdx.sbom.json # SBOM file
+example.spdx.sbom.json.sig # Signature file
+example.spdx.sbom.json.pem # Public certificate file
+
+### Validation Process
+1. The system automatically detects SPDX SBOM files in the input directory
+2. For each SBOM file, it locates corresponding `.sig` and `.pem` files
+3. Performs signature verification using the public certificate
 
 
 ### **Configuring the Continuous Clearing Tool**
@@ -226,10 +276,10 @@ Description for the settings in appSettings.json file
 | S.No | Argument Name                             | Description                                                   | Mandatory | Example                                                                  |
 | ---- | ----------------------------------------- | ------------------------------------------------------------- | --------------- | ------------------------------------------------------------------------ |
 | 1    | TimeOut                                   | Timeout in seconds                                            | No              | 400                                                                      |
-| 2    | ProjectType                               | Type of the project                                           | Yes             | `Nuget`, `NPM`, `Poetry`, `Conan`, `Alpine`, `Debian`, `Maven`                         |
+| 2    | ProjectType                               | Type of the project                                           | Yes             | `NuGet`, `npm`, `Poetry`, `Conan`, `Alpine`, `Debian`, `Maven`, `Cargo`                      |
 | 3    | MultipleProjectType                       | Whether multiple project types are supported                  | No              | `False`                                                                    |
 | 4    | Telemetry.Enable                          | Enable telemetry                                              | No              | `False`                                                                    |
-| 5    | Telemetry.ApplicationInsightInstrumentKey | Application Insights instrumentation key                      | No              | `123-456-789-123-123`                                                     |
+| 5    | Telemetry.ApplicationInsightsConnectionString | Application Insights instrumentation key                      | No              | `123-456-789-123-123`                                                     |
 | 6    | SW360.URL                                 | URL of the SW360 server                                       | Yes             | [https://sw360.example.com](https://sw360.example.com)                   |
 | 7    | SW360.ProjectName                         | Name of the SW360 project                                     | Yes             | `MyProject`                                                                |
 | 8    | SW360.ProjectID                           | ID of the SW360 project                                       | Yes             | `57362e4179ce4e839f286ddf0b91d177`                                         |
@@ -368,19 +418,19 @@ When the JFrogDryRun is set to False, it indicates a shift towards deployment in
 
 # How to handle multiple project types in same project
 
-Incase your project has both NPM/Nuget or other components it can be handled by merely running then Package Identifier dll multiple times and generating a sinle SBOM.
+Incase your project has both npm/NuGet or other components it can be handled by merely running then Package Identifier dll multiple times and generating a sinle SBOM.
 
 ### Example Steps for Execution:
 
-1. Run the Package Identifier dll with "**ProjectType**" set as "**NPM**".
+1. Run the Package Identifier dll with "**ProjectType**" set as "**npm**".
 
 2. A cycloneDX  BOM will be generated in the output directory path that you have provided.
 
-3. Next run the Package Identifier dll with "**ProjectType**" set as "**NUGET**". In this run make sure that along with the usual arguments you also provide and additional argument "**--MultipleProjectType**" as True.
+3. Next run the Package Identifier dll with "**ProjectType**" set as "**NuGet**". In this run make sure that along with the usual arguments you also provide and additional argument "**--MultipleProjectType**" as True.
 
 Note: Do not change the output directories during the multiple runs as the tool automatically picks up the previosly generated SBOM and combines it.
 
-4. Once this is done after the dll run you can find that the components from the first run for "**NPM**" and the components from second run for "**NUGET**" will be merged into one BOM file
+4. Once this is done after the dll run you can find that the components from the first run for "**npm**" and the components from second run for "**NuGet**" will be merged into one BOM file
 
 5. The remaining steps for the package creator and artifactory uploader remains the same.
 
@@ -427,7 +477,7 @@ The sample default app settings file is located at templates\sample-default-app-
     sw360ProjectId: '$(sw360ProjectID)'
     sw360ProjectName: 'My Project'
     projectDefinitions:
-    - projectType: 'nuget'
+    - projectType: 'NuGet'
       inputFolder: $(Build.SourcesDirectory)/src
       exclude: 'Test'
     outputFolder: '$(Build.SourcesDirectory)/output'
@@ -457,7 +507,7 @@ The `projectDefinitions` parameter accepts an array of objects with project-spec
 ```yaml
 
 projectDefinitions:
-- projectType: 'nuget'               # Mandatory - Project type (nuget, debian, npm, etc.)
+- projectType: 'NuGet'               # Mandatory - Project type (NuGet, Debian, npm, etc.)
   inputFolder: '/path/to/input'      # Mandatory - Folder containing project files
   exclude: 'Test;Temp'               # Optional - semicolon-separated exclusion list
 
@@ -468,7 +518,7 @@ For Docker/image-based scanning, additional parameters are available:
 ```yaml
 
 projectDefinitions:
-- projectType: 'debian' # Mandatory - Project type (nuget, debian, npm, etc.)
+- projectType: 'Debian' # Mandatory - Project type (NuGet, Debian, npm, etc.)
   inputFolder: '/path/to/input' # Mandatory - Folder containing project files
   imageName: 'debian'                # Mandatory - Only if you want to run against an image on the machine
   imageVersion: 'bookworm-slim'      # Optional  - Version of the Docker image, by default will use the latest image tag
@@ -524,6 +574,27 @@ Both templates share common parameters with some implementation-specific differe
 
 # Troubleshoot
 
+## Component Compliance Guidance
+
+### Purpose
+
+To uphold our commitment to robust security, licensing adherence, and architectural best practices, the CC Tool has been enhanced to provide proactive guidance on third-party component usage. This feature aims to help development teams identify and address potential compliance considerations early in the project lifecycle, thereby reducing the need for compliance exceptions and streamlining the component selection process.
+
+### Functionality
+
+The Tool includes an intelligent scanning capability for projects. Specifically, when the tool detects the inclusion of certain components that may have specific compliance implications (e.g., those requiring particular scrutiny due to licensing, security, or architectural considerations, such as components based on Chromium), it will:
+
+1. Issue a Warning: A clear warning message will be displayed, indicating the presence of the identified component.
+2. Suggest Alternatives: Alongside the warning, the tool will provide a curated list of recommended alternative components. These alternatives have been vetted to align with our compliance standards and offer similar functionality, enabling teams to easily pivot to approved solutions.
+
+Ex: How to handle Chromium or CEFSharp software packages? 
+
+When you have CEF Sharp packages then automatically you use the Chromium Embedded Framework which includes automatically the binary full Chromium component.
+The automation will add automatically the CEF Sharp component but you have to add the Chromium component manually to your SW360 project.
+To decide which version is used you can check this mapping table https://bitbucket.org/chromiumembedded/cef/wiki/BranchesAndBuilding
+
+## General
+
 1. In case your pipeline takes a lot of time to run(more than 1 hour) when there are many components. It is advisable to increase the pipeline timeout and set it to a minimum of 1 hr.
 
 2. In case of any failures in the pipeline, while running the tool,check the following configurations.
@@ -554,9 +625,8 @@ For reporting any bug or enhancement and for your feedbacks click [here](https:/
 ## Image References
 
 * Fetching Project Id from SW360
-![sw360](https://github.com/user-attachments/assets/fb5383a6-6164-4dc1-bba2-e42ca9231e5f)
 
-
+![sw360pic](../usagedocimg/sw360.PNG)
 
 ## API References
 
