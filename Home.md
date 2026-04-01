@@ -76,18 +76,9 @@ Welcome to the Continuous Clearing Tool, your automated solution for streamlinin
 Simply integrate the Continuous Clearing Tool into your project workflow to experience seamless clearing processes and enhanced productivity.
 
 # Continuous Clearing Tool workflow diagram
-* Package Identifier
-  * [npm/NuGet/Maven/Python/Conan/Cargo](../usagedocimg/packageIdentifiernpmnuget.PNG)
-  * [Debian/Alpine](../usagedocimg/packageIdentifierdebianalpine.PNG)
-  * [BasicSBOM](../usagedocimg/PackageidentifierBasicSBOMflowdiagram.png)
- 
-* SW360 Package Creator
-  * [npm/NuGet/Maven/Python/Conan/Cargo](../usagedocimg/packageCreatirnpmnuget.PNG)
-  * [Debian](../usagedocimg/packagecreatordebian.PNG)
-  * [Alpine](../usagedocimg/ComponentcreaterforAlpine.PNG)
 
-* Artifactory Uploader
-  * [npm/NuGet/Maven/Python/Conan/Cargo](../usagedocimg/artifactoryuploader.PNG)
+<img width="1460" height="1130" alt="CatoolWorkflow" src="https://github.com/user-attachments/assets/63111982-25bf-4e67-b800-528eba75d4ff" />
+
 
 # Prerequisite
 To ensure a smooth operation of the Continuous Clearing Tool, please follow these prerequisites:
