@@ -77,7 +77,7 @@ Simply integrate the Continuous Clearing Tool into your project workflow to expe
 
 # Continuous Clearing Tool workflow diagram
 
-<img width="1460" height="1130" alt="CatoolWorkflow" src="https://github.com/user-attachments/assets/63111982-25bf-4e67-b800-528eba75d4ff" />
+<img width="1401" height="1032" alt="image" src="https://github.com/user-attachments/assets/e674009e-9f89-47db-a818-60a17a4d6fd3" />
 
 
 # Prerequisite
