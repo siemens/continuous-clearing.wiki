@@ -82,10 +82,17 @@ To ensure a smooth operation of the Continuous Clearing Tool, please follow thes
 1. **Project Entry in SW360**: 
    - Make sure your project is registered in SW360 for license clearance and is set to an **Active** state when running the Continuous Clearing Tool.
 2. **Access Requirements**:
-   - **SW360 REST API Authentication Token**:
-     - **SW360 Token**:
-       1. Users can generate a token from their functional account.
-       2. Required credentials include the client ID and client secret.
+   - **SW360 REST API Authentication**:
+
+     The tool supports two authentication modes for SW360. Choose one based on your setup:
+
+     | Mode | Required Fields | When to Use |
+     |------|----------------|-------------|
+     | **Keycloak** (recommended) | `SW360.Keycloak.ClientId` + `SW360.Keycloak.ClientSecret` | SW360 instances using Keycloak identity provider |
+     | **Legacy Token** (deprecated) | `SW360.Token` | Static bearer/token auth — deprecated, scheduled for removal **October 3, 2026** |
+
+     > ⚠️ **Deprecation Notice**: Legacy token authentication (`SW360.Token`) is deprecated as of this release and will be removed on **October 3, 2026**. Migrate to Keycloak authentication using `SW360.Keycloak.ClientId` and `SW360.Keycloak.ClientSecret`.
+
    - **Artifactory Token**:
      - Necessary for uploading cleared, internal, and development packages into JFrog Artifactory. Users must obtain their own JFrog Artifactory token.
 
