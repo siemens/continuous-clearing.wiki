@@ -92,6 +92,10 @@ To ensure a smooth operation of the Continuous Clearing Tool, please follow thes
      | **Legacy Token** (deprecated) | `SW360.Token` | Static bearer/token auth — deprecated, scheduled for removal **October 3, 2026** |
 
      > ⚠️ **Deprecation Notice**: Legacy token authentication (`SW360.Token`) is deprecated as of this release and will be removed on **October 3, 2026**. Migrate to Keycloak authentication using `SW360.Keycloak.ClientId` and `SW360.Keycloak.ClientSecret`.
+ **Keycloak Authentication (Recommended)**:
+     - Obtain a **Client ID** and **Client Secret** from your SW360 Keycloak realm for your functional account.
+     - Set these under the `SW360.Keycloak` section in `appSettings.json` or pass them as `--SW360:Keycloak:ClientId` and `--SW360:Keycloak:ClientSecret` via command line.
+     - The tool automatically fetches and refreshes tokens; no manual token management is required.
 
    - **Artifactory Token**:
      - Necessary for uploading cleared, internal, and development packages into JFrog Artifactory. Users must obtain their own JFrog Artifactory token.
